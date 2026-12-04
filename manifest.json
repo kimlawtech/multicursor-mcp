@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "multicursor",
+  "display_name": "MultiCursor",
+  "version": "0.4.55",
+  "description": "Read and interact with apps and browser forms in a selected window through the installed MultiCursor desktop app.",
+  "author": {
+    "name": "SPECIAI",
+    "email": "contact@speciai.ai.kr",
+    "url": "https://multicursor.speciai.kr/"
+  },
+  "homepage": "https://multicursor.speciai.kr/",
+  "icon": "icon.png",
+  "privacy_policies": [
+    "https://multicursor.speciai.kr/privacy.html"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "launch.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/launch.mjs"
+      ],
+      "env": {
+        "MULTICURSOR_EXECUTABLE": "${user_config.executable}"
+      }
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  },
+  "user_config": {
+    "executable": {
+      "type": "file",
+      "title": "MultiCursor executable path",
+      "required": false,
+      "description": "Optional absolute path to the installed executable. Leave blank to use the standard location.",
+      "default": ""
+    }
+  }
+}
