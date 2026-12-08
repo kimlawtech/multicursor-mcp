@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test review.test.mjs"
+    "test": "node --test review.test.mjs",
+    "check": "node check.mjs"
   }
 }

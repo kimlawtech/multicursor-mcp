@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "multicursor",
+  "version": "0.4.55",
+  "description": "Read and interact with apps and browser forms in a selected window through the installed MultiCursor desktop app.",
+  "author": {
+    "name": "SPECIAI",
+    "url": "https://multicursor.speciai.kr/"
+  },
+  "homepage": "https://multicursor.speciai.kr/",
+  "repository": "https://github.com/kimlawtech/multicursor-mcp",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "MultiCursor",
+        "shortDescription": "Use apps in a separate window",
+        "longDescription": "Connect to the separately installed MultiCursor desktop app to read and interact with selected app and browser windows. This package supports macOS on Apple silicon and requires MultiCursor 0.4.55 or later and Node.js 18 or later. The native app enforces its operating-system permissions and interaction safeguards. Tool results may contain window text, images, or allowed file contents and are processed by the AI client. Install and open the native app separately, enable its AI connections, and use the included synthetic review fixture for a first test.",
+        "developerName": "SPECIAI",
+        "category": "Productivity",
+        "capabilities": ["Read window contents", "Fill forms", "Interact with selected controls"],
+        "websiteURL": "https://multicursor.speciai.kr/",
+        "supportURL": "https://multicursor.speciai.kr/about.html",
+        "privacyPolicyURL": "https://multicursor.speciai.kr/privacy.html",
+        "termsOfServiceURL": "https://multicursor.speciai.kr/terms.html",
+        "composerIcon": "./icon.png",
+        "logo": "./icon.png",
+        "defaultPrompt": ["Find my existing work window and summarize its visible text."]
+      }
+    }
+  }
+}

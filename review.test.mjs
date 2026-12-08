@@ -6,6 +6,8 @@ import { once } from 'node:events'
 import { Readable, Writable } from 'node:stream'
 import { connectStdio } from './stdio.mjs'
 import { atLeastVersion } from './version.mjs'
+import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 
 test('IPC-backed host streams preserve MCP bytes through the native child boundary', { timeout: 5000 }, async () => {
   const message = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', payload: 'x'.repeat(256 * 1024) }) + '\n'
@@ -31,5 +33,28 @@ test('native version and extension entry point remain supported', async () => {
   assert.equal(atLeastVersion('invalid', contract.minimumMacOSAppVersion), false)
   for (const file of [manifest.server.entry_point, manifest.icon, 'stdio.mjs', 'version.mjs', 'REVIEW.md', 'review-fixture.html']) {
     assert.ok((await readFile(new URL(file, import.meta.url))).length)
+  }
+})
+
+test('marketplace resolves the portable plugin and its runnable local MCP entry point', async () => {
+  const root = fileURLToPath(new URL('.', import.meta.url))
+  const catalog = JSON.parse(await readFile(new URL('.agents/plugins/marketplace.json', import.meta.url)))
+  const entry = catalog.plugins.find(plugin => plugin.name === 'multicursor')
+  const pluginRoot = resolve(root, entry.source.path)
+  const manifest = JSON.parse(await readFile(resolve(pluginRoot, 'plugin.json')))
+  const mcp = JSON.parse(await readFile(resolve(pluginRoot, 'mcp.json')))
+  const claude = JSON.parse(await readFile(resolve(pluginRoot, 'manifest.json')))
+  assert.equal(manifest.name, entry.name)
+  assert.equal(manifest.version, claude.version)
+  assert.equal(manifest.extensions['com.openai'].requires_local_executor, true)
+  const server = mcp.mcpServers.multicursor
+  assert.equal(server.type, 'stdio')
+  assert.equal(server.command, 'node')
+  assert.equal(server.cwd.replaceAll('${PLUGIN_ROOT}', pluginRoot), pluginRoot)
+  const launch = server.args[0].replaceAll('${PLUGIN_ROOT}', pluginRoot)
+  assert.equal(launch, resolve(root, claude.server.entry_point))
+  assert.ok((await readFile(launch)).length)
+  for (const asset of ['composerIcon', 'logo']) {
+    assert.ok((await readFile(resolve(pluginRoot, manifest.extensions['com.openai'].interface[asset]))).length)
   }
 })

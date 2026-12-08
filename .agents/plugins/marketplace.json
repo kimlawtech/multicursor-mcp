@@ -1,0 +1,20 @@
+{
+  "name": "multicursor-direct",
+  "interface": {
+    "displayName": "MultiCursor · Direct install"
+  },
+  "plugins": [
+    {
+      "name": "multicursor",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
