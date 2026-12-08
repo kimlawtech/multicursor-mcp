@@ -15,7 +15,7 @@ codex plugin add multicursor@multicursor-direct
 
 Start a new Codex conversation. In supported ChatGPT desktop Work/Codex surfaces, choose **MultiCursor · Direct install** in the Plugins Directory and select MultiCursor. If the source is not visible, finish your current work and restart the desktop app. Client and workspace policy can restrict installation. This is a local desktop integration; it does not add desktop control to a cloud-only ChatGPT web conversation.
 
-**Already connected directly?** If your configuration already has an enabled `mcp_servers.multicursor`, add only the marketplace first. Keep the existing connection, or disable it when switching to the plugin. Enabling both creates duplicate MCP connections. Adding the marketplace alone makes the plugin available without installing it or replacing any other marketplace.
+**Already connected directly?** If your configuration already has an enabled `mcp_servers.multicursor`, add only the marketplace first. Keep the existing connection, or disable it when switching to the plugin. Enabling both creates duplicate MCP connections. The plugin uses the distinct server name `multicursor_plugin` so a disabled direct entry cannot shadow it. Adding the marketplace alone makes the plugin available without installing it or replacing any other marketplace.
 
 Check discovery and installation:
 

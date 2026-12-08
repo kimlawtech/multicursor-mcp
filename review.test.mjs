@@ -45,9 +45,12 @@ test('marketplace resolves the portable plugin and its runnable local MCP entry 
   const mcp = JSON.parse(await readFile(resolve(pluginRoot, 'mcp.json')))
   const claude = JSON.parse(await readFile(resolve(pluginRoot, 'manifest.json')))
   assert.equal(manifest.name, entry.name)
-  assert.equal(manifest.version, claude.version)
+  assert.equal(manifest.version.split('+')[0], claude.version)
   assert.equal(manifest.extensions['com.openai'].requires_local_executor, true)
-  const server = mcp.mcpServers.multicursor
+  // A global mcp_servers.multicursor entry can shadow a plugin server with the
+  // same name, even when the global entry is disabled.
+  assert.deepEqual(Object.keys(mcp.mcpServers), ['multicursor_plugin'])
+  const server = mcp.mcpServers.multicursor_plugin
   assert.equal(server.type, 'stdio')
   assert.equal(server.command, 'node')
   assert.equal(server.cwd.replaceAll('${PLUGIN_ROOT}', pluginRoot), pluginRoot)

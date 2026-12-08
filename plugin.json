@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "multicursor",
-  "version": "0.4.55",
+  "version": "0.4.55+direct.1",
   "description": "Read and interact with apps and browser forms in a selected window through the installed MultiCursor desktop app.",
   "author": {
     "name": "SPECIAI",
