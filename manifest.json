@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "multicursor",
   "display_name": "MultiCursor",
-  "version": "0.4.55",
-  "description": "Read and interact with apps and browser forms in a selected window through the installed MultiCursor desktop app.",
+  "version": "0.4.64",
+  "description": "Read and interact with apps, browser forms, local files and documents, and a connected Android phone through the installed MultiCursor desktop app.",
   "author": {
     "name": "SPECIAI",
     "email": "contact@speciai.ai.kr",

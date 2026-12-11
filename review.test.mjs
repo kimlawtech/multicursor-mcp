@@ -26,10 +26,10 @@ test('IPC-backed host streams preserve MCP bytes through the native child bounda
 test('native version and extension entry point remain supported', async () => {
   const manifest = JSON.parse(await readFile(new URL('manifest.json', import.meta.url)))
   const contract = JSON.parse(await readFile(new URL('native-version.json', import.meta.url)))
-  assert.equal(manifest.version, '0.4.55')
+  assert.equal(manifest.version, '0.4.64')
   assert.deepEqual(manifest.compatibility.platforms, ['darwin'])
-  assert.equal(atLeastVersion('0.4.54', contract.minimumMacOSAppVersion), false)
-  assert.equal(atLeastVersion('0.4.55', contract.minimumMacOSAppVersion), true)
+  assert.equal(atLeastVersion('0.4.63', contract.minimumMacOSAppVersion), false)
+  assert.equal(atLeastVersion('0.4.64', contract.minimumMacOSAppVersion), true)
   assert.equal(atLeastVersion('invalid', contract.minimumMacOSAppVersion), false)
   for (const file of [manifest.server.entry_point, manifest.icon, 'stdio.mjs', 'version.mjs', 'REVIEW.md', 'review-fixture.html']) {
     assert.ok((await readFile(new URL(file, import.meta.url))).length)

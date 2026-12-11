@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "multicursor",
-  "version": "0.4.55+direct.1",
-  "description": "Read and interact with apps and browser forms in a selected window through the installed MultiCursor desktop app.",
+  "version": "0.4.64+direct.1",
+  "description": "Read and interact with apps, browser forms, local files and documents, and a connected Android phone through the installed MultiCursor desktop app.",
   "author": {
     "name": "SPECIAI",
     "url": "https://multicursor.speciai.kr/"
@@ -15,17 +15,27 @@
       "interface": {
         "displayName": "MultiCursor",
         "shortDescription": "Use apps in a separate window",
-        "longDescription": "Connect to the separately installed MultiCursor desktop app to read and interact with selected app and browser windows. This package supports macOS on Apple silicon and requires MultiCursor 0.4.55 or later and Node.js 18 or later. The native app enforces its operating-system permissions and interaction safeguards. Tool results may contain window text, images, or allowed file contents and are processed by the AI client. Install and open the native app separately, enable its AI connections, and use the included synthetic review fixture for a first test.",
+        "longDescription": "MultiCursor connects your assistant to a separately installed desktop app. This review release supports macOS on Apple silicon. Work in a separate window: read its text and controls, fill a form, and click a chosen control; when no usable window exists the app can open a dedicated AI browser window in the background. It can also find, read and change local files and documents the user allows, attach a file to a web page with the user's confirmation, and read and operate an Android phone the user connected over adb, one connection per device. It is intended for local desktop workflows and interface testing. The desktop app requires operating-system permissions and an enabled AI connection. Human-owned windows, protected areas, sensitive fields, and unsupported background interactions may stop a task. Window text, screenshots, and allowed file contents returned by tools are processed by your AI client under that client's policies. The desktop app is downloaded separately; see the included installation and review instructions.",
         "developerName": "SPECIAI",
         "category": "Productivity",
-        "capabilities": ["Read window contents", "Fill forms", "Interact with selected controls"],
+        "capabilities": [
+          "Read window contents",
+          "Fill forms",
+          "Interact with selected controls",
+          "Read and change allowed local files and documents",
+          "Operate a connected Android phone"
+        ],
         "websiteURL": "https://multicursor.speciai.kr/",
         "supportURL": "https://multicursor.speciai.kr/about.html",
         "privacyPolicyURL": "https://multicursor.speciai.kr/privacy.html",
         "termsOfServiceURL": "https://multicursor.speciai.kr/terms.html",
         "composerIcon": "./icon.png",
         "logo": "./icon.png",
-        "defaultPrompt": ["Find my existing work window and summarize its visible text."]
+        "defaultPrompt": [
+          "Find my existing work window and summarize its visible text.",
+          "Fill the sample field in the MultiCursor review page with Sample task.",
+          "Check the result of the local review form without changing other windows."
+        ]
       }
     }
   }
